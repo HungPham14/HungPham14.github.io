@@ -3,19 +3,17 @@ title: "20 Months of BI at an E-commerce Retailer: Making the P&L True"
 description: "What the business needed, what I delivered (business and technical), and what it changed in the P&L, topic by topic."
 date: 2026-12-05
 categories: [PnL, Pricing, BigQuery, Airflow]
-
 ---
 
-
-## TL;DR
+## Summary
 
 - **Context:** a 1P retailer and marketplace with a thin contribution margin. In 4 of 10 months the margin after marketing was negative,
   so an error of a few percent can flip a month from profit to loss.
 - **What I did:** found and fixed the data errors under the P&L. Revenue was missing, cost of goods was wrong on an external
-  channel, and supplier rebates and fees were booked to the wrong channel or category. I also built the plan pipeline and weekly
+  channel, and supplier rebates and fees landed in the wrong channel or category. I also built the plan pipeline and the weekly
   pricing diagnostics leadership used to decide.
-- **Result:** revenue for 2026 corrected by about **+2.7%** of NMV. Corrections to gross profit equal about **7%** of the
-  year's contribution margin. Larger amounts that **moved between channels and categories** now reconcile to Finance to the last unit.
+- **Result:** 2026 revenue corrected by about **3%** of the P&L report's NMV. Cost of goods on the external channel fell by **~23%**
+  for the period checked. Rebates now reconcile to Finance **with zero difference**, down to SKU and channel.
 
 ## Context
 
@@ -45,58 +43,67 @@ Two kinds of impact are kept apart:
 
 | | |
 |---|---|
-| **Business need** | The Finance team and the head of Electronics saw revenue for high-value phone orders paid mostly with loyalty points come out too low. |
-| **Delivered, business** | One agreed definition of points per order × SKU. A decision on how to correct 2026 without restating history. |
-| **Delivered, technical** | Traced the problem to a source column capped per order line. Added a correction step at the margin layer of 3 pipelines. Reconciled 6 tables and the report sheet month by month. |
-| **Impact** | 2026 NMV **+2.7%**, all of it in phones and tablets. The root fix was handed to the data-engineering team. |
+| **Business need** | Phone revenue in the P&L was lower than what customers actually paid. High-value orders paid almost entirely with loyalty points (mostly bulk phone orders) lost part of their revenue. |
+| **Root cause** | The order system caps the points field on each order line. Revenue adds points back as money the customer paid, so a capped field means missing revenue. Refunds on those orders were short by the same cap. |
+| **Delivered, business** | One agreed definition of points per order × SKU, taken from the points wallet. A decision to correct 2026 from a fixed start date without restating earlier years. |
+| **Delivered, technical** | I did **not** change the shared source revenue table: it belongs to the data-warehouse team, and the real fix also needs a wider column in the order system. I fixed it **in the Finance margin pipelines instead**. Two rules rebuild capped purchase lines and their refund lines, from a fixed date of 1 Jan 2026, inside 3 pipelines. Every report downstream picks up the corrected number automatically. |
+| **Verification** | 69 of 69 capped orders matched the points wallet. 7 of 7 refund lines matched what was actually refunded. 5 orders checked by hand matched to the last unit. 6 warehouse tables and the report sheet matched month by month. |
+| **Impact** | I fixed revenue for 2026: **about 3%** of the P&L report's NMV, all in phones and tablets. Profit barely moves, because points count as customer payment, not as a discount; only refunds change it. The permanent fix at the source is with the data-warehouse and back-end teams. |
 
 ### 2. Cost of goods on an external marketplace
 
 | | |
 |---|---|
 | **Business need** | The external-channel P&L looked worse than reality. |
-| **Delivered, technical** | Two bugs found and fixed. Combo listings kept only the cheapest component (wrong in 620 of 622 combo orders in one month), and cancelled orders still carried cost. |
-| **Impact** | Cost of goods for the period fell by **~23%**. The correction was about **9×** the size of the company's PC2 for the latest closed month, so on its own this bug could decide whether a month looked like a profit or a loss. |
+| **Root cause** | Two bugs. Combo listings kept only the cheapest component, which was wrong in 620 of 622 combo orders in one month. Cancelled orders still carried the cost of goods. |
+| **Delivered, technical** | Combos are now split into every component, with money divided by each component's price. Cancelled orders carry zero cost of goods but keep their fulfilment cost. Verified on sample orders after deploy. |
+| **Impact** | Cost of goods for the period fell by **~23%**. The correction was about **9×** the company's PC2 for the latest closed month, so this bug alone could decide whether a month looked like a profit or a loss. |
 
 ### 3. Supplier rebates down to SKU level
 
 | | |
 |---|---|
-| **Business need** | Finance held rebates (back margin) per contract only. The commercial team needed them per SKU × channel × month, with totals that always match Finance. |
-| **Delivered, business** | One end-to-end document of the rebate lifecycle, from contract to accounting entry. A monthly hand-off to Accounting with 7 checks. A daily alert to Accounting for purchase orders that would lose rebate if not invoiced before month close. |
-| **Delivered, technical** | An allocation table, iterated across 5 versions. A 19-check validation suite, and a trace that follows one Finance line through 7 steps. Duplicate-document cleanup. |
-| **Impact** | Totals match Finance **to the last unit** across 7 months. Rebate that had been booked to external channels moved back to the main channel; that amount equals about **18%** of the year's PC2 (excluding a one-off month). Brand and category errors also corrected. Rebate at risk of being lost, about **13%** of that PC2, was flagged to Accounting. |
+| **Business need** | Finance holds rebates (back margin) per contract. The commercial team needed them per SKU × channel × month, with totals that always match Finance. |
+| **Delivered, business** | One end-to-end document of the rebate lifecycle, from contract to accounting entry. A monthly hand-off to Accounting with 7 checks. A daily alert to Accounting for purchase orders that have no supplier invoice yet. Without an invoice there is no rebate, and the deadline is noon on the 2nd working day of the next month. |
+| **Delivered, technical** | An allocation that follows how each contract earns rebate: purchase-based by purchase invoice, sales-based by sales, plus fixed-amount and coupon contracts, each traced back to its original period. Where the rebate team's own SKU estimate exists, each SKU gets exactly that number, and the difference to Finance is kept on a separate line. A 19-check validation suite, and a trace that follows one Finance line through 7 steps. Removed duplicate accounting documents caused by the source sending several versions of one document. |
+| **Impact** | Totals match Finance **with zero difference** across 7 months. 98.6% of Finance's rebate money links to a contract. Rebate that had been booked to external channels moved back to the main channel, an amount equal to about **18%** of the year's PC2 (excluding a one-off month). One supplier's rebate was booked to the wrong category at the source. I left it unallocated with a warning rather than forcing it onto unrelated SKUs, and the source fix is with the business owner. I also found contracts whose end date stopped one day short of month end, which put a whole invoice outside any program and lost its rebate. |
 
 ### 4. Cost of goods for consignment goods
 
 | | |
 |---|---|
-| **Business need** | A category head questioned the cost of consignment goods, and costs changed between pipeline runs. |
-| **Delivered** | A meeting document comparing two costing options. A rewritten step that only rewrites the current year and logs any change to past years. Proof that a master-price step returned different results on different runs (about 4,700 SKU-days). |
-| **Impact** | The affected supplier's monthly consignment cost was corrected by about **+10%**, with a full audit trail. The choice of costing option is with the category head. |
+| **Business need** | A category head questioned why consignment cost moved day by day, and costs could change between pipeline runs. |
+| **Delivered, business** | Showed that the daily movement is **by design**: on days without supplier support, cost is revenue minus a fixed supplier discount. I wrote a decision document comparing that logic with a fixed booking price; the choice is with the category head. |
+| **Delivered, technical** | The cost step now rewrites only the current year and logs any change to past years instead of overwriting them. I proved that a master-price step could pick different prices on different runs, about 4,700 SKU-days in 2023–2024, none in 2026. The follow-up alert is paused because those old records made it noisy. |
+| **Impact** | Past years can no longer change silently. No profit change is claimed until the costing decision is made. |
 
 ### 5. Fees and plan data
 
-- **Payment fees:** a gift-card payment fee was charged to no category. It is now charged to the category that uses gift cards.
-  Total unchanged; that category's P&L corrected.
-- **Category plan:** plans lived in a sheet that rolled forward each month, so past months were lost and decimals were cut off.
-  I built a sheet → warehouse pipeline with history (SCD2) and repointed about 1,000 report formulas. Plan vs actual columns in the P&L report are now stable.
+- **Payment fees:** a gift-card payment fee sat in no category. It is now charged to phones and tablets in the commercial P&L,
+  backfilled for 8 months. Finance's accounting tables were left untouched on purpose. A split by brand is waiting for Finance and the category.
+- **Category plan:** plans lived in a sheet that rolled forward each month. When a month left the sheet its plan turned to 0, and a
+  whole-number column cut off decimals in about 700 cells. I moved plans to a warehouse table with history (SCD2) and a rule:
+  a month's plan is final on its last day, and if sheet and warehouse disagree the warehouse wins.
+  I repointed about 1,000 report formulas so plan vs actual in the P&L report stays stable.
 
 ### 6. Pricing competitiveness
 
 | | |
 |---|---|
 | **Business need** | Leadership wanted to know every week: on what share of key SKUs are we cheapest, and why did that move? |
-| **Delivered** | A 5-slide weekly diagnostic deck, built automatically from the warehouse. A daily price alert bot for 2 category groups. A data-gap audit for the crawl partner. Earlier, a twice-monthly stable-price review covering about 9,500 SKUs. |
+| **Delivered** | A 5-slide weekly diagnostic deck, built automatically from the warehouse. Each week closes on Thursday using Monday–Wednesday data. A daily price alert bot for 2 category groups. A data-gap audit for the crawl partner. Earlier, a twice-monthly stable-price review covering about 9,500 SKUs. |
+| **Method** | "Competitive" means our price is at most 1,000 VND above the competitor. Coupons from competitor sellers count only when they cut 20% or less. No coupons are applied to infant milk or alcohol, for legal reasons. The headline is the share of tracked SKUs that are competitive, per customer tier. |
 | **Impact** | A week-on-week drop in win rate traced to specific categories and SKUs. The P&L effect is indirect and **not measured**, so I do not claim one. |
 
 ### 7. Other deliveries
 
-- **Marketplace channel:** mapping of external-store orders that keeps 100% of revenue, with a 0 difference on every money metric.
-  A simulation of marketplace compensation, which was not yet in the P&L.
-- **Campaign reporting:** fixed an intermittent duplicate-merge failure and added a data-quality check.
-- **Inventory:** removed warehouse transfers from "sold" quantity in 2 inventory cubes.
-- **Reseller detection:** an explainable rule score over 300k buyers; about 3% flagged as resellers.
+- **Marketplace channel:** order mapping that keeps 100% of revenue, with a 0 difference on every money metric. I also found that
+  marketplace compensation for lost parcels was not in the P&L at all (it arrives in a separate file that was never loaded), and simulated it.
+- **Campaign reporting:** a merge step failed only on some days, because duplicates broke it only when they matched the update condition.
+  I removed the duplicates upstream, deduplicated at the merge, and added a warning-only data-quality check.
+- **Inventory:** removed internal warehouse transfers from "sold" quantity in both branches of the inventory model (real and virtual warehouses), while still tracking the stock leaving the warehouse.
+- **Reseller detection:** an explainable rule score over 300k buyers, with about 3% flagged as resellers. Many buyers sharing one tax code
+  was not enough: the largest clusters were real companies, so the rule also needs risky categories, heavy voucher use or a trading-company name.
 - **Product matching:** MinHash-LSH plus Jaccard on Vietnamese product names, cutting 4.1 billion comparisons to about 2.5 million candidate pairs.
 
 ## How I worked
@@ -104,7 +111,8 @@ Two kinds of impact are kept apart:
 - **Simulate before you deploy.** Every change to a finance pipeline was first replayed in full, read-only, against live data.
   It had to reconcile to the live table before anyone touched production. I packaged this as reusable pre- and post-deploy checks.
 - **Every claim has evidence.** I kept a knowledge base of about 100 verified notes, each with the query or file that proves it.
-- **Write for the decision-maker:** numbers before and after, the cause, one example order, the source.
+- **Fix where you own the code.** When the source belongs to another team, correct the number in your own pipeline,
+  document the rule, and hand the root fix to the owner.
 
 ## Lessons learned
 

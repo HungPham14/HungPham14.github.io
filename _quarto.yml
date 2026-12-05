@@ -33,4 +33,5 @@ format:
       dark: [cosmo, dark.scss]
     css: styles.css
     toc: false
+    anchor-sections: false   # không hiện ký hiệu # cạnh tiêu đề
     page-layout: article

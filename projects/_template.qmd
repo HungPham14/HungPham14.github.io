@@ -13,7 +13,7 @@ không tên bảng/DAG nội bộ, không số tuyệt đối thật (đổi san
 Bản nội bộ đầy đủ nằm ở thư mục topic, ví dụ ~/12_OpenCode/Rebate/project_writeup.md.
 -->
 
-## TL;DR
+## Summary
 <!-- 3 dòng: vấn đề → cách làm → kết quả (con số %). Người đọc chỉ đọc phần này cũng hiểu. -->
 
 ## Context
