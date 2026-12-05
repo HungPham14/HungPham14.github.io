@@ -1,5 +1,7 @@
 project:
   type: website
+  resources:
+    - resume.pdf   # copy của Career/resume/PhamQuangHungResume_Sep26_v2.pdf
 
 website:
   title: "Hung Pham's Directory"
@@ -18,7 +20,7 @@ website:
         text: GitHub
       - href: https://www.linkedin.com/in/hungphhm/
         text: LinkedIn
-      - href: https://docs.google.com/document/d/16knwfQzzGIT6u9T0iPDuKTR4DUTEKvxy/edit
+      - href: resume.pdf
         text: Resume
       - href: mailto:hungphhm@gmail.com
         text: Email
