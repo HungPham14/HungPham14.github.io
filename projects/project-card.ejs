@@ -1,0 +1,10 @@
+<div class="list project-grid">
+<% for (const item of items) { const ext = /^https?:/.test(item.path || ""); %>
+<div class="project-card" <%= metadataAttrs(item) %>>
+<div class="pc-meta"><span><%= item.date %></span><span><%= item.kind || "" %> &rarr;</span></div>
+<div class="pc-title listing-title"><a class="stretched-link" href="<%- item.path %>"<% if (ext) { %> target="_blank" rel="noopener"<% } %>><%= item.title %></a></div>
+<div class="pc-desc listing-description"><%= item.description %></div>
+<div class="pc-tags"><% for (const c of (item.categories || [])) { %><span class="pc-tag"><%= c %></span><% } %></div>
+</div>
+<% } %>
+</div>

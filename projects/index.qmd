@@ -1,0 +1,11 @@
+---
+pagetitle: "Projects"
+page-layout: full
+listing:
+  contents: ["*/index.qmd", "archive.yml"]
+  template: project-card.ejs
+  sort: "date desc"
+  date-format: "MMM YYYY"
+  categories: false
+  fields: [title, description, date, categories, kind, path]
+---

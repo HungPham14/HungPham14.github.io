@@ -1,0 +1,18 @@
+---
+title: "Học mỗi ngày cùng AI agent theo mô hình LLM Wiki"
+description: "Ghi chú markdown + Claude Code: raw → wiki → schema"
+date: 2026-11-21
+categories: [learning, ai-agent, obsidian]
+draft: true
+---
+
+<!--
+BẢN NHÁP MẪU do agent tạo để anh thấy format bài blog. Anh viết lại bằng giọng của anh rồi bỏ `draft: true`.
+Ý có thể dùng (từ ~/12_OpenCode/Learning/wiki/): llm-wiki.md, obsidian.md, pkm-eric-j-ma.md.
+-->
+
+## Vì sao tôi bắt đầu
+
+## Cách tôi tổ chức: raw → wiki → schema
+
+## Điều tôi học được sau tuần đầu

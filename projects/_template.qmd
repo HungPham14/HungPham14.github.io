@@ -1,0 +1,44 @@
+---
+title: "<Tên dự án>"
+description: "<1 câu: dự án giải quyết vấn đề gì, cho ai>"
+date: YYYY-MM-DD
+categories: [<domain, ví dụ PnL>, <công cụ, ví dụ BigQuery>]
+draft: true
+---
+
+<!--
+Cách dùng: copy file này thành projects/<ten-du-an>/index.qmd, xoá các comment.
+Đây là BẢN CÔNG KHAI. Trước khi bỏ `draft: true`, kiểm theo checklist trong Portfolio/AGENTS.md:
+không tên bảng/DAG nội bộ, không số tuyệt đối thật (đổi sang %, hoặc làm tròn/ẩn), PIC ghi theo vai trò, không mã đơn/khách.
+Bản nội bộ đầy đủ nằm ở thư mục topic, ví dụ ~/12_OpenCode/Rebate/project_writeup.md.
+-->
+
+## TL;DR
+<!-- 3 dòng: vấn đề → cách làm → kết quả (con số %). Người đọc chỉ đọc phần này cũng hiểu. -->
+
+## Context
+<!-- Bối cảnh doanh nghiệp: bộ phận nào, quy trình nào, vì sao quan trọng. -->
+
+## Problem
+<!-- Vấn đề cụ thể, triệu chứng phát hiện thế nào, ảnh hưởng gì (tiền, thời gian, quyết định sai). -->
+
+## Stakeholders (PIC)
+<!-- Theo vai trò: Finance (người dùng số), team SAP (nguồn dữ liệu), Data Engineering (pipeline), tôi (BI: phân tích + sửa). -->
+
+## Inputs & Outputs
+| | |
+|---|---|
+| Input | <nguồn dữ liệu, mô tả chung> |
+| Output | <bảng / báo cáo / dashboard, ai dùng> |
+
+## Approach
+<!-- Các bước xử lý, quyết định quan trọng và lý do; phương án đã cân nhắc nhưng bỏ. Có thể chèn sơ đồ mermaid. -->
+
+## Tools & Skills
+<!-- Công cụ (BigQuery, Airflow, Apps Script, Python…) và kỹ năng (data reconciliation, root-cause analysis, stakeholder management…). -->
+
+## Results
+<!-- Kết quả đo được (%, thời gian tiết kiệm, lỗi giảm), cách kiểm chứng. -->
+
+## Lessons learned
+<!-- 2–4 bài học dùng lại được cho dự án sau. -->

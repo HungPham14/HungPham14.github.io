@@ -1,0 +1,14 @@
+/*-- scss:defaults --*/
+// Chỉ đổi MÀU trên nền cosmo; không đụng font/size/spacing để 2 theme cùng kích thước.
+$body-bg: #1e1e1e;
+$body-color: #e8e8e8;
+$headings-color: #f1f1f1;
+$link-color: #8ab4f8;
+$border-color: #444444;
+$code-bg: #2c2c2c;
+$code-color: #f0a6ca;
+$table-color: $body-color;
+$navbar-bg: $body-bg;
+$navbar-fg: $body-color;
+$footer-bg: $body-bg;
+$footer-fg: #aaaaaa;

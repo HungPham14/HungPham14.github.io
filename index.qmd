@@ -1,0 +1,50 @@
+---
+pagetitle: "Hung Pham's Directory"
+listing:
+  - id: stories
+    contents: blog/posts/*/index.qmd
+    sort: "date desc"
+    type: default
+    fields: [date, title, description]
+    filter-ui: false
+    sort-ui: false
+---
+
+<!--
+TODO anh: đây là bản nháp agent viết dựa trên công việc hiện tại. Sửa lại bằng giọng của anh.
+Trang Home = About: tôi là ai, làm gì, tin vào điều gì, website này chứa gì.
+-->
+
+::: {.hp-box}
+I'm Hung, a Data Analyst / BI working in e-commerce at Tiki, one of Vietnam's homegrown online retailers.
+Tiki sells its own inventory and runs a marketplace for third-party sellers, so a single order touches buying, pricing,
+warehousing, delivery, payment and supplier contracts. My job sits where all of those meet: in the numbers.
+
+I turn messy operational data into numbers that Finance and business teams can trust and act on:
+profit & loss, pricing, supplier rebates and supply-chain analytics, built on BigQuery, Airflow pipelines and small automation tools.
+Most of my work is reconciling numbers across systems, finding the root cause when they don't match, and fixing it at the source.
+
+A typical week looks like this: Finance asks why margin moved on a product line, and I trace it through revenue, cost of goods,
+payment fees and rebates until the story holds together. Or a daily pipeline starts producing duplicates, and I follow the failing step
+upstream until I find the table that changed. Or a team needs to know every morning when something drifts, so I build a small alert
+that posts to their chat before they open the dashboard. I also compare our prices with competing marketplaces, and help Tiki's
+own products sell on other platforms.
+
+What I believe:
+
+- A number is only useful if the people who use it can trust it and trace where it came from.
+- Fix the cause, not the symptom: a patched report breaks again next month.
+- Check every branch before saying "it's fine": the bug usually hides in the case nobody looked at.
+- Explain the result in the language of the person who asked, with the number before and after, not in SQL.
+- Writing things down is how I learn; sharing them is how I check that I understood.
+
+Lately I work side by side with AI agents. They help me read pipelines faster, draft queries and keep a personal wiki of what I learn,
+while I stay responsible for checking every number before it reaches anyone else.
+
+This is where I keep the [projects](projects/index.qmd) I have worked on and the stories I learn along the way:
+working at Tiki, using AI in day-to-day analytics, and data work in general.
+:::
+
+<!-- Stories: tự hiện dưới khối giới thiệu khi có bài trong blog/posts/ (đang ẩn vì chưa có bài). -->
+::: {#stories}
+:::

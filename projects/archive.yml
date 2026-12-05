@@ -1,0 +1,121 @@
+# Dự án cũ (chuyển từ hungpham14.github.io/Portfolio, 2022–2025). Link ngoài, không có trang riêng.
+- title: Customer Segmentation by RFM Analysis
+  description: RFM-based customer segmentation to focus marketing, retention and revenue efforts.
+  date: 2025-01-14
+  kind: notebook
+  categories: [Python, Marketing]
+  path: https://github.com/HungPham14/ECommerceDataAnalysis/blob/main/rfm-analysis.ipynb
+- title: New Sales Approaches Analysis
+  description: Compares the performance of three sales methods and the differences between customer groups.
+  date: 2024-12-03
+  kind: notebook
+  categories: [Python, Sales]
+  path: https://github.com/HungPham14/SalesMethodAnalysis/blob/main/final.ipynb
+- title: E-Commerce Web App Chatbot
+  description: A conversational-AI chatbot web app that automates customer tasks.
+  date: 2024-06-06
+  kind: code
+  categories: [AI, Web App]
+  path: https://github.com/HungPham14/FullStackApp/tree/main/chat-bot-web-app
+- title: Python for Big Data
+  description: A notebook of Python techniques for handling large datasets with automation.
+  date: 2023-04-22
+  kind: notebook
+  categories: [Python]
+  path: https://github.com/HungPham14/python_code/blob/main/python_note.ipynb
+- title: Image Classifier with Pretrained Models III
+  description: Compares ResNet50 and VGG16 after retraining on the same image dataset.
+  date: 2023-04-21
+  kind: notebook
+  categories: [Deep Learning, Keras]
+  path: https://github.com/HungPham14/pretrained_classifier_model/blob/main/Keras-Comparing-ResNet-VGG16-Models-py-v1.0.ipynb
+- title: Image Classifier with Pretrained Models II
+  description: Image classification with pretrained ResNet50 and VGG16 in TensorFlow/Keras.
+  date: 2023-04-20
+  kind: notebook
+  categories: [Deep Learning, Keras]
+  path: https://github.com/HungPham14/pretrained_classifier_model/blob/main/Keras-Pretrained-Models-py-v1.0.ipynb
+- title: Image Classifier with Pretrained Models I
+  description: Image classification with a pretrained ResNet18 in PyTorch.
+  date: 2023-04-10
+  kind: notebook
+  categories: [Deep Learning, PyTorch]
+  path: https://github.com/HungPham14/pretrained_classifier_model/blob/main/pytorch_resnet18.ipynb
+- title: Sales Call Quality Improvement
+  description: A binary classification model that predicts which users are likely to become paid users.
+  date: 2023-02-15
+  kind: slides
+  categories: [Machine Learning]
+  path: https://docs.google.com/presentation/d/1-shczr8HO2I_z12PeUDPe1ZogH2SzGFH/edit?usp=share_link
+- title: Looker Studio Dashboard II
+  description: Business dashboard built in Looker Studio (Google Data Studio).
+  date: 2022-12-21
+  kind: dashboard
+  categories: [Looker Studio]
+  path: https://drive.google.com/file/d/1-b65l7-GxMvblXAABZekVRzOylmPzLWD/view?usp=share_link
+- title: Looker Studio Dashboard I
+  description: Business dashboard built in Looker Studio (Google Data Studio).
+  date: 2022-12-08
+  kind: dashboard
+  categories: [Looker Studio]
+  path: https://drive.google.com/file/d/1-_qwq103UC3Rp6Pr76hQFxfw3dZ2fpE8/view?usp=share_link
+- title: Recommendation System with SVD
+  description: Personalised e-commerce recommendations using Singular Value Decomposition.
+  date: 2022-06-20
+  kind: notebook
+  categories: [Python, Machine Learning]
+  path: https://github.com/HungPham14/Recommendation-System/blob/main/Recommendation%20System%20v1.2.ipynb
+- title: Sales Dashboard with Power BI
+  description: Power BI dashboard answering the business questions of the Sales Analytics project.
+  date: 2022-04-29
+  kind: image
+  categories: [Power BI]
+  path: https://hungpham14.github.io/Portfolio/images/SA%20Dashboard%20Power%20BI.png
+- title: A/B Testing in Python
+  description: A/B test to decide which product page version performs better.
+  date: 2022-04-15
+  kind: notebook
+  categories: [Python, Statistics]
+  path: https://github.com/HungPham14/A-B-Testing-implement-in-Python/blob/main/AB%20Testing%20-%20Kaggle%20-%20ab_data.ipynb
+- title: Telco Churn Forecasting Model
+  description: An ANN churn prediction model built with TensorFlow, scikit-learn and seaborn.
+  date: 2022-03-16
+  kind: notebook
+  categories: [Python, Machine Learning]
+  path: https://github.com/HungPham14/Forecasting-Model-in-Python-/blob/main/Telco%20Churn%20Prediction%20model.ipynb
+- title: Sales Dashboard with Tableau
+  description: Tableau report visualising the findings of the Sales Analytics project.
+  date: 2022-03-08
+  kind: image
+  categories: [Tableau]
+  path: https://hungpham14.github.io/Portfolio/images/Sales%20Analytics%20Dashboard.png
+- title: Sales Analytics with Python
+  description: Transforms raw electronics sales data with pandas and matplotlib to answer business questions.
+  date: 2022-02-26
+  kind: notebook
+  categories: [Python]
+  path: https://github.com/HungPham14/Sales-Analytics-with-Python/blob/main/Sales%20Analytics%20of%20an%20electronics%20Company%20with%20Python%20Project.ipynb
+- title: Data Cleaning in SQL
+  description: Fixes incorrect, incomplete, duplicated and badly formatted housing-sales records.
+  date: 2022-02-15
+  kind: sql
+  categories: [SQL]
+  path: https://github.com/HungPham14/Nashville-Housing-Sales/blob/main/NashvilleHousing.sql
+- title: Data Exploration in SQL
+  description: SQL queries exploring a large global COVID-19 dataset for patterns.
+  date: 2022-02-02
+  kind: sql
+  categories: [SQL]
+  path: https://github.com/HungPham14/Covid-19/blob/main/World-Covid-19.sql
+- title: COVID-19 Dashboard with Tableau
+  description: Interactive Tableau dashboard tracking the spread of the pandemic.
+  date: 2022-01-15
+  kind: dashboard
+  categories: [Tableau]
+  path: https://public.tableau.com/app/profile/hung.phm/viz/DarkCovidDashboard/Covid-19Dashboard
+- title: Data Analysis in Python
+  description: Uses Python libraries to find correlations between variables in a dataset.
+  date: 2022-01-03
+  kind: notebook
+  categories: [Python, Statistics]
+  path: https://gist.github.com/HungPham14/960f15fe541a1480a458d26d9d0cb0ca
