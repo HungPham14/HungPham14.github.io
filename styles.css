@@ -1,0 +1,138 @@
+/* ===== Hung Pham's Directory — giao diện kiểu terminal zsh =====
+   - 1 font mono, 1 cỡ chữ cho toàn trang; phân cấp bằng độ đậm và màu.
+   - Header và body lấy CHUNG 1 màu nền (--hp-bg đổi theo class body) và không có transition màu
+     → bấm đổi light/dark là cả trang đổi cùng lúc, không lệch header/body. */
+@import url('https://fonts.googleapis.com/css2?family=JetBrains+Mono:ital,wght@0,400;0,700;1,400&display=swap');
+
+:root {
+  --hp-font: "JetBrains Mono", ui-monospace, Menlo, monospace;
+  --hp-size: 15px;
+  --hp-site-size: 24px;   /* tên site: chữ to nhất trang */
+  --hp-title-size: 17.5px; /* tiêu đề trong bài viết (## …) */
+  --hp-menu-size: 18.5px;  /* menu đổi trang: giữa tên site (24px) và chữ thường (15px) */
+  --hp-width: 1140px;     /* độ rộng nội dung */
+  --hp-gutter: 2rem;      /* lề trái/phải */
+}
+body.quarto-light {
+  --hp-bg: #ffffff; --hp-fg: #1f2328; --hp-muted: #6e7781; --hp-line: #d0d7de;
+  --hp-green: #1a7f37; --hp-cyan: #0969da;
+}
+body.quarto-dark {
+  --hp-bg: #1e1e1e; --hp-fg: #e6e6e6; --hp-muted: #8b949e; --hp-line: #3d444d;
+  --hp-green: #4ade80; --hp-cyan: #67d4f5;
+}
+
+/* --- Đổi theme tức thì: bỏ mọi transition màu (giữ transform cho hiệu ứng nhấc thẻ) --- */
+*, *::before, *::after { transition-property: transform !important; }
+
+/* --- Font & cỡ chữ đồng bộ --- */
+html { font-size: var(--hp-size) !important; }
+/* Ép 1 cỡ chữ cho mọi phần tử (Bootstrap/Quarto tự đặt cỡ riêng cho header, footer, tiêu đề…) */
+body, body :where(*:not(i):not(.bi)) { font-size: 1rem !important; }
+/* Tiêu đề in đậm: 1 cỡ chung, to hơn chữ thường một chút */
+.navbar .navbar-title, .navbar .navbar-title * { font-size: var(--hp-site-size) !important; font-weight: 700; }
+#title-block-header .title, main h1, main h2, main h3, main h4 { font-size: var(--hp-title-size) !important; font-weight: 700; }
+/* Nút đổi theme to theo tên site */
+/* Icon theme là ảnh nền SVG cố định 1rem → phóng ảnh theo tên site (hình công tắc chỉ chiếm ~2/3 khung nên ×1.25) */
+.navbar .quarto-color-scheme-toggle { padding: 0 !important; line-height: 1; display: flex; align-items: center; }
+.navbar .quarto-color-scheme-toggle .bi::before {
+  width: calc(var(--hp-site-size) * 1.25) !important; height: calc(var(--hp-site-size) * 1.25) !important;
+  background-size: 100% 100% !important; vertical-align: middle;
+}
+body {
+  font-family: var(--hp-font) !important; font-size: 1rem; line-height: 1.7;
+  background: var(--hp-bg, var(--bs-body-bg)) !important; color: var(--hp-fg, var(--bs-body-color));
+}
+body *:not(i):not(.bi) { font-family: var(--hp-font) !important; }
+h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .title, .listing-title,
+.navbar-title, .nav-link, .menu-text, small, .small, figcaption, .nav-footer, .listing-date,
+.listing-description, .listing-categories .listing-category, .quarto-category, table, code, pre {
+  font-size: 1rem !important; letter-spacing: 0;
+}
+h1, h2, h3, h4, h5, h6, .title { font-weight: 700; line-height: 1.7; margin: 2.5rem 0 1rem; color: var(--hp-fg); border: 0 !important; padding: 0; }
+main h2::before { content: "## "; color: var(--hp-muted); }
+main h3::before { content: "### "; color: var(--hp-muted); }
+a { color: var(--hp-cyan); }
+
+/* --- Header: nền kế thừa từ body (cùng 1 giá trị, cùng 1 thời điểm) --- */
+#quarto-header, .headroom { background-color: inherit !important; box-shadow: none !important; border: 0 !important; }
+.navbar { background: transparent !important; box-shadow: none !important; border: 0 !important; padding-left: 0 !important; padding-right: 0 !important; }
+.navbar .navbar-container {
+  max-width: var(--hp-width); margin: 0 auto; padding: 2.5rem var(--hp-gutter) .75rem;
+  display: flex; flex-wrap: wrap; align-items: center; justify-content: flex-start !important;
+}
+.navbar .navbar-brand-container { order: 1 !important; flex: 0 0 auto; margin: 0 !important; }
+.navbar .navbar-brand { padding: 0; margin: 0; }
+.navbar .navbar-title { font-weight: 700; color: var(--hp-fg) !important; }
+.navbar .quarto-navbar-tools { order: 2 !important; margin-left: .9rem !important; display: flex; align-items: center; } /* nút theme ngay cạnh tên site */
+.navbar .quarto-color-scheme-toggle { color: var(--hp-fg) !important; }
+.navbar .navbar-toggler { display: none !important; }
+
+/* Menu 2 nhóm: trái = trang trong site kiểu cây thư mục VS Code ("› Projects", trang đang mở "⌄ Home");
+   phải = link ra ngoài có "↗". Mục trong cùng nhóm đứng gần nhau. */
+.navbar .navbar-collapse {
+  order: 3 !important; flex-basis: 100%; display: flex !important; flex-wrap: wrap;
+  justify-content: space-between; align-items: center; gap: .5rem 2rem; margin-top: 1.25rem;
+}
+.navbar .navbar-nav { flex: 0 0 auto; flex-direction: row; flex-wrap: wrap; gap: .4rem 1.75rem; margin: 0 !important; padding: 0; }
+.navbar .navbar-nav:empty { display: none; }
+.navbar .navbar-nav .nav-link {
+  color: var(--hp-muted) !important; padding: .2rem 0 !important; margin: 0 !important;
+  display: flex; align-items: center; border: 0; background: none !important;
+}
+.navbar .navbar-nav .nav-link:hover { color: var(--hp-fg) !important; }
+.navbar .navbar-nav .nav-link .menu-text { line-height: 1.4; }
+.navbar .navbar-nav .nav-link, .navbar .navbar-nav .nav-link .menu-text { font-size: var(--hp-menu-size) !important; }
+/* Nhóm trái: chevron */
+.navbar .navbar-nav.me-auto .nav-link::before {
+  font-family: "bootstrap-icons" !important; content: "\f285"; /* chevron-right */
+  font-size: .8em; margin-right: .5em; display: inline-block; width: 1em;
+}
+.navbar .navbar-nav.me-auto .nav-link.active { color: var(--hp-fg) !important; font-weight: 700; }
+.navbar .navbar-nav.me-auto .nav-link.active::before { content: "\f282"; } /* chevron-down */
+/* Nhóm phải: link ngoài */
+.navbar .navbar-nav.ms-auto .nav-link::after { content: "↗"; margin-left: .35em; }
+
+/* --- Vùng nội dung: rộng hơn, thẳng lề với header --- */
+#quarto-content.page-columns { display: block; max-width: var(--hp-width); margin: 0 auto; padding: 0 var(--hp-gutter); }
+main.content { padding: 0; margin: 2.5rem 0 0; max-width: none; }
+#title-block-header:empty { display: none; }
+#title-block-header { margin: 0 0 2rem; }
+#title-block-header .title { margin: 0; }
+main p, main li { text-align: justify; hyphens: auto; }
+
+/* --- Home: 1 khối giới thiệu, 1 gạch trên + 1 gạch dưới --- */
+.hp-box { border-top: 1px solid var(--hp-line); border-bottom: 1px solid var(--hp-line); padding: 1.5rem .25rem; }
+.hp-box > :last-child { margin-bottom: 0; }
+.hp-box ul { padding-left: 1.4rem; }
+#listing-stories:not(:has(.quarto-post)) { display: none; } /* chưa có story thì ẩn */
+#listing-stories { margin-top: 2.5rem; }
+
+/* --- Lưới dự án: các khối cùng kích thước --- */
+.project-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 1.1rem; margin: 0; padding: 0; }
+.project-card {
+  display: flex; flex-direction: column; height: 100%; min-height: 240px;
+  padding: 1.1rem 1.2rem; border: 1px solid var(--hp-line); border-radius: 8px;
+  position: relative; color: var(--hp-fg); transition: transform .15s;
+}
+.project-card:hover { border-color: var(--hp-fg); transform: translateY(-2px); }
+.project-card .pc-title a { color: inherit; text-decoration: none; }
+.project-card .pc-meta { color: var(--hp-muted); display: flex; justify-content: space-between; }
+.project-card .pc-title { font-weight: 700; line-height: 1.45; margin: .6rem 0 .5rem; }
+.project-card .pc-desc { color: var(--hp-muted); margin: 0; display: -webkit-box; -webkit-line-clamp: 3; -webkit-box-orient: vertical; overflow: hidden; }
+.project-card .pc-tags { margin-top: auto; padding-top: .9rem; display: flex; flex-wrap: wrap; gap: .4rem; }
+.project-card .pc-tag { padding: 0 .45rem; border: 1px solid var(--hp-line); border-radius: 4px; color: var(--hp-muted); }
+
+/* --- Danh sách story --- */
+.quarto-listing-default .quarto-post { border-bottom: 1px dashed var(--hp-line); padding: .9rem 0; }
+
+/* --- Footer: thoáng hơn --- */
+.nav-footer { background: transparent !important; border: 0 !important; margin-top: 5rem; padding: 2rem 0 2.5rem; color: var(--hp-muted); }
+.nav-footer a { color: var(--hp-muted); }
+
+/* --- Màn hình nhỏ --- */
+@media (max-width: 575px) {
+  :root { --hp-gutter: 1rem; --hp-size: 14px; }
+  .navbar .navbar-container { padding-top: 1.5rem; }
+  :root { --hp-site-size: 20px; --hp-menu-size: 16.5px; }
+}
