@@ -39,7 +39,6 @@ ul.task-list li input[type="checkbox"] {
 <script src="../../site_libs/quarto-html/scrollable-regions/scrollable-regions.js" type="module"></script>
 <script src="../../site_libs/quarto-html/popper.min.js"></script>
 <script src="../../site_libs/quarto-html/tippy.umd.min.js"></script>
-<script src="../../site_libs/quarto-html/anchor.min.js"></script>
 <link href="../../site_libs/quarto-html/tippy.css" rel="stylesheet">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-63b5708e65d6cd79cd7618c58d0c21e7.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
 <link href="../../site_libs/quarto-html/quarto-syntax-highlighting-dark-447e42e69aaa9833c0ba1b986f430b20.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
@@ -334,16 +333,16 @@ ul.task-list li input[type="checkbox"] {
 </header>
 
 
-<section id="tldr" class="level2">
-<h2 class="anchored" data-anchor-id="tldr">TL;DR</h2>
+<section id="summary" class="level2">
+<h2 data-anchor-id="summary">Summary</h2>
 <ul>
 <li><strong>Context:</strong> a 1P retailer and marketplace with a thin contribution margin. In 4 of 10 months the margin after marketing was negative, so an error of a few percent can flip a month from profit to loss.</li>
-<li><strong>What I did:</strong> found and fixed the data errors under the P&amp;L. Revenue was missing, cost of goods was wrong on an external channel, and supplier rebates and fees were booked to the wrong channel or category. I also built the plan pipeline and weekly pricing diagnostics leadership used to decide.</li>
-<li><strong>Result:</strong> revenue for 2026 corrected by about <strong>+2.7%</strong> of NMV. Corrections to gross profit equal about <strong>7%</strong> of the year’s contribution margin. Larger amounts that <strong>moved between channels and categories</strong> now reconcile to Finance to the last unit.</li>
+<li><strong>What I did:</strong> found and fixed the data errors under the P&amp;L. Revenue was missing, cost of goods was wrong on an external channel, and supplier rebates and fees landed in the wrong channel or category. I also built the plan pipeline and the weekly pricing diagnostics leadership used to decide.</li>
+<li><strong>Result:</strong> 2026 revenue corrected by about <strong>3%</strong> of the P&amp;L report’s NMV. Cost of goods on the external channel fell by <strong>~23%</strong> for the period checked. Rebates now reconcile to Finance <strong>with zero difference</strong>, down to SKU and channel.</li>
 </ul>
 </section>
 <section id="context" class="level2">
-<h2 class="anchored" data-anchor-id="context">Context</h2>
+<h2 data-anchor-id="context">Context</h2>
 <p>I worked as a BI / data analyst from April 2025 to December 2026. My work sat between Finance, the category teams and data engineering. The company sells its own stock (1P) on its own site and, more recently, on external marketplaces.</p>
 <p>Most of my work started from a question a business owner asked:</p>
 <ul>
@@ -353,7 +352,7 @@ ul.task-list li input[type="checkbox"] {
 </ul>
 </section>
 <section id="how-i-measured-impact" class="level2">
-<h2 class="anchored" data-anchor-id="how-i-measured-impact">How I measured impact</h2>
+<h2 data-anchor-id="how-i-measured-impact">How I measured impact</h2>
 <p>Every claim below was checked against the company’s monthly <strong>P&amp;L Overview</strong> report: NMV → Gross profit → PC1 → PC2 (after marketing). I report each correction <strong>relative to NMV or to contribution margin</strong>, never in currency.</p>
 <p>Two kinds of impact are kept apart:</p>
 <ol type="1">
@@ -362,9 +361,9 @@ ul.task-list li input[type="checkbox"] {
 </ol>
 </section>
 <section id="topic-by-topic" class="level2">
-<h2 class="anchored" data-anchor-id="topic-by-topic">Topic by topic</h2>
+<h2 data-anchor-id="topic-by-topic">Topic by topic</h2>
 <section id="revenue-nmv-understated-on-loyalty-point-orders" class="level3">
-<h3 class="anchored" data-anchor-id="revenue-nmv-understated-on-loyalty-point-orders">1. Revenue (NMV) understated on loyalty-point orders</h3>
+<h3 data-anchor-id="revenue-nmv-understated-on-loyalty-point-orders">1. Revenue (NMV) understated on loyalty-point orders</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -373,25 +372,33 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Business need</strong></td>
-<td>The Finance team and the head of Electronics saw revenue for high-value phone orders paid mostly with loyalty points come out too low.</td>
+<td>Phone revenue in the P&amp;L was lower than what customers actually paid. High-value orders paid almost entirely with loyalty points (mostly bulk phone orders) lost part of their revenue.</td>
 </tr>
 <tr class="even">
-<td><strong>Delivered, business</strong></td>
-<td>One agreed definition of points per order × SKU. A decision on how to correct 2026 without restating history.</td>
+<td><strong>Root cause</strong></td>
+<td>The order system caps the points field on each order line. Revenue adds points back as money the customer paid, so a capped field means missing revenue. Refunds on those orders were short by the same cap.</td>
 </tr>
 <tr class="odd">
+<td><strong>Delivered, business</strong></td>
+<td>One agreed definition of points per order × SKU, taken from the points wallet. A decision to correct 2026 from a fixed start date without restating earlier years.</td>
+</tr>
+<tr class="even">
 <td><strong>Delivered, technical</strong></td>
-<td>Traced the problem to a source column capped per order line. Added a correction step at the margin layer of 3 pipelines. Reconciled 6 tables and the report sheet month by month.</td>
+<td>I did <strong>not</strong> change the shared source revenue table: it belongs to the data-warehouse team, and the real fix also needs a wider column in the order system. I fixed it <strong>in the Finance margin pipelines instead</strong>. Two rules rebuild capped purchase lines and their refund lines, from a fixed date of 1 Jan 2026, inside 3 pipelines. Every report downstream picks up the corrected number automatically.</td>
+</tr>
+<tr class="odd">
+<td><strong>Verification</strong></td>
+<td>69 of 69 capped orders matched the points wallet. 7 of 7 refund lines matched what was actually refunded. 5 orders checked by hand matched to the last unit. 6 warehouse tables and the report sheet matched month by month.</td>
 </tr>
 <tr class="even">
 <td><strong>Impact</strong></td>
-<td>2026 NMV <strong>+2.7%</strong>, all of it in phones and tablets. The root fix was handed to the data-engineering team.</td>
+<td>I fixed revenue for 2026: <strong>about 3%</strong> of the P&amp;L report’s NMV, all in phones and tablets. Profit barely moves, because points count as customer payment, not as a discount; only refunds change it. The permanent fix at the source is with the data-warehouse and back-end teams.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="cost-of-goods-on-an-external-marketplace" class="level3">
-<h3 class="anchored" data-anchor-id="cost-of-goods-on-an-external-marketplace">2. Cost of goods on an external marketplace</h3>
+<h3 data-anchor-id="cost-of-goods-on-an-external-marketplace">2. Cost of goods on an external marketplace</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -403,18 +410,22 @@ ul.task-list li input[type="checkbox"] {
 <td>The external-channel P&amp;L looked worse than reality.</td>
 </tr>
 <tr class="even">
-<td><strong>Delivered, technical</strong></td>
-<td>Two bugs found and fixed. Combo listings kept only the cheapest component (wrong in 620 of 622 combo orders in one month), and cancelled orders still carried cost.</td>
+<td><strong>Root cause</strong></td>
+<td>Two bugs. Combo listings kept only the cheapest component, which was wrong in 620 of 622 combo orders in one month. Cancelled orders still carried the cost of goods.</td>
 </tr>
 <tr class="odd">
+<td><strong>Delivered, technical</strong></td>
+<td>Combos are now split into every component, with money divided by each component’s price. Cancelled orders carry zero cost of goods but keep their fulfilment cost. Verified on sample orders after deploy.</td>
+</tr>
+<tr class="even">
 <td><strong>Impact</strong></td>
-<td>Cost of goods for the period fell by <strong>~23%</strong>. The correction was about <strong>9×</strong> the size of the company’s PC2 for the latest closed month, so on its own this bug could decide whether a month looked like a profit or a loss.</td>
+<td>Cost of goods for the period fell by <strong>~23%</strong>. The correction was about <strong>9×</strong> the company’s PC2 for the latest closed month, so this bug alone could decide whether a month looked like a profit or a loss.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="supplier-rebates-down-to-sku-level" class="level3">
-<h3 class="anchored" data-anchor-id="supplier-rebates-down-to-sku-level">3. Supplier rebates down to SKU level</h3>
+<h3 data-anchor-id="supplier-rebates-down-to-sku-level">3. Supplier rebates down to SKU level</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -423,25 +434,25 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Business need</strong></td>
-<td>Finance held rebates (back margin) per contract only. The commercial team needed them per SKU × channel × month, with totals that always match Finance.</td>
+<td>Finance holds rebates (back margin) per contract. The commercial team needed them per SKU × channel × month, with totals that always match Finance.</td>
 </tr>
 <tr class="even">
 <td><strong>Delivered, business</strong></td>
-<td>One end-to-end document of the rebate lifecycle, from contract to accounting entry. A monthly hand-off to Accounting with 7 checks. A daily alert to Accounting for purchase orders that would lose rebate if not invoiced before month close.</td>
+<td>One end-to-end document of the rebate lifecycle, from contract to accounting entry. A monthly hand-off to Accounting with 7 checks. A daily alert to Accounting for purchase orders that have no supplier invoice yet. Without an invoice there is no rebate, and the deadline is noon on the 2nd working day of the next month.</td>
 </tr>
 <tr class="odd">
 <td><strong>Delivered, technical</strong></td>
-<td>An allocation table, iterated across 5 versions. A 19-check validation suite, and a trace that follows one Finance line through 7 steps. Duplicate-document cleanup.</td>
+<td>An allocation that follows how each contract earns rebate: purchase-based by purchase invoice, sales-based by sales, plus fixed-amount and coupon contracts, each traced back to its original period. Where the rebate team’s own SKU estimate exists, each SKU gets exactly that number, and the difference to Finance is kept on a separate line. A 19-check validation suite, and a trace that follows one Finance line through 7 steps. Removed duplicate accounting documents caused by the source sending several versions of one document.</td>
 </tr>
 <tr class="even">
 <td><strong>Impact</strong></td>
-<td>Totals match Finance <strong>to the last unit</strong> across 7 months. Rebate that had been booked to external channels moved back to the main channel; that amount equals about <strong>18%</strong> of the year’s PC2 (excluding a one-off month). Brand and category errors also corrected. Rebate at risk of being lost, about <strong>13%</strong> of that PC2, was flagged to Accounting.</td>
+<td>Totals match Finance <strong>with zero difference</strong> across 7 months. 98.6% of Finance’s rebate money links to a contract. Rebate that had been booked to external channels moved back to the main channel, an amount equal to about <strong>18%</strong> of the year’s PC2 (excluding a one-off month). One supplier’s rebate was booked to the wrong category at the source. I left it unallocated with a warning rather than forcing it onto unrelated SKUs, and the source fix is with the business owner. I also found contracts whose end date stopped one day short of month end, which put a whole invoice outside any program and lost its rebate.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="cost-of-goods-for-consignment-goods" class="level3">
-<h3 class="anchored" data-anchor-id="cost-of-goods-for-consignment-goods">4. Cost of goods for consignment goods</h3>
+<h3 data-anchor-id="cost-of-goods-for-consignment-goods">4. Cost of goods for consignment goods</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -450,28 +461,32 @@ ul.task-list li input[type="checkbox"] {
 <tbody>
 <tr class="odd">
 <td><strong>Business need</strong></td>
-<td>A category head questioned the cost of consignment goods, and costs changed between pipeline runs.</td>
+<td>A category head questioned why consignment cost moved day by day, and costs could change between pipeline runs.</td>
 </tr>
 <tr class="even">
-<td><strong>Delivered</strong></td>
-<td>A meeting document comparing two costing options. A rewritten step that only rewrites the current year and logs any change to past years. Proof that a master-price step returned different results on different runs (about 4,700 SKU-days).</td>
+<td><strong>Delivered, business</strong></td>
+<td>Showed that the daily movement is <strong>by design</strong>: on days without supplier support, cost is revenue minus a fixed supplier discount. I wrote a decision document comparing that logic with a fixed booking price; the choice is with the category head.</td>
 </tr>
 <tr class="odd">
+<td><strong>Delivered, technical</strong></td>
+<td>The cost step now rewrites only the current year and logs any change to past years instead of overwriting them. I proved that a master-price step could pick different prices on different runs, about 4,700 SKU-days in 2023–2024, none in 2026. The follow-up alert is paused because those old records made it noisy.</td>
+</tr>
+<tr class="even">
 <td><strong>Impact</strong></td>
-<td>The affected supplier’s monthly consignment cost was corrected by about <strong>+10%</strong>, with a full audit trail. The choice of costing option is with the category head.</td>
+<td>Past years can no longer change silently. No profit change is claimed until the costing decision is made.</td>
 </tr>
 </tbody>
 </table>
 </section>
 <section id="fees-and-plan-data" class="level3">
-<h3 class="anchored" data-anchor-id="fees-and-plan-data">5. Fees and plan data</h3>
+<h3 data-anchor-id="fees-and-plan-data">5. Fees and plan data</h3>
 <ul>
-<li><strong>Payment fees:</strong> a gift-card payment fee was charged to no category. It is now charged to the category that uses gift cards. Total unchanged; that category’s P&amp;L corrected.</li>
-<li><strong>Category plan:</strong> plans lived in a sheet that rolled forward each month, so past months were lost and decimals were cut off. I built a sheet → warehouse pipeline with history (SCD2) and repointed about 1,000 report formulas. Plan vs actual columns in the P&amp;L report are now stable.</li>
+<li><strong>Payment fees:</strong> a gift-card payment fee sat in no category. It is now charged to phones and tablets in the commercial P&amp;L, backfilled for 8 months. Finance’s accounting tables were left untouched on purpose. A split by brand is waiting for Finance and the category.</li>
+<li><strong>Category plan:</strong> plans lived in a sheet that rolled forward each month. When a month left the sheet its plan turned to 0, and a whole-number column cut off decimals in about 700 cells. I moved plans to a warehouse table with history (SCD2) and a rule: a month’s plan is final on its last day, and if sheet and warehouse disagree the warehouse wins. I repointed about 1,000 report formulas so plan vs actual in the P&amp;L report stays stable.</li>
 </ul>
 </section>
 <section id="pricing-competitiveness" class="level3">
-<h3 class="anchored" data-anchor-id="pricing-competitiveness">6. Pricing competitiveness</h3>
+<h3 data-anchor-id="pricing-competitiveness">6. Pricing competitiveness</h3>
 <table class="caption-top table">
 <colgroup>
 <col style="width: 50%">
@@ -484,9 +499,13 @@ ul.task-list li input[type="checkbox"] {
 </tr>
 <tr class="even">
 <td><strong>Delivered</strong></td>
-<td>A 5-slide weekly diagnostic deck, built automatically from the warehouse. A daily price alert bot for 2 category groups. A data-gap audit for the crawl partner. Earlier, a twice-monthly stable-price review covering about 9,500 SKUs.</td>
+<td>A 5-slide weekly diagnostic deck, built automatically from the warehouse. Each week closes on Thursday using Monday–Wednesday data. A daily price alert bot for 2 category groups. A data-gap audit for the crawl partner. Earlier, a twice-monthly stable-price review covering about 9,500 SKUs.</td>
 </tr>
 <tr class="odd">
+<td><strong>Method</strong></td>
+<td>“Competitive” means our price is at most 1,000 VND above the competitor. Coupons from competitor sellers count only when they cut 20% or less. No coupons are applied to infant milk or alcohol, for legal reasons. The headline is the share of tracked SKUs that are competitive, per customer tier.</td>
+</tr>
+<tr class="even">
 <td><strong>Impact</strong></td>
 <td>A week-on-week drop in win rate traced to specific categories and SKUs. The P&amp;L effect is indirect and <strong>not measured</strong>, so I do not claim one.</td>
 </tr>
@@ -494,26 +513,26 @@ ul.task-list li input[type="checkbox"] {
 </table>
 </section>
 <section id="other-deliveries" class="level3">
-<h3 class="anchored" data-anchor-id="other-deliveries">7. Other deliveries</h3>
+<h3 data-anchor-id="other-deliveries">7. Other deliveries</h3>
 <ul>
-<li><strong>Marketplace channel:</strong> mapping of external-store orders that keeps 100% of revenue, with a 0 difference on every money metric. A simulation of marketplace compensation, which was not yet in the P&amp;L.</li>
-<li><strong>Campaign reporting:</strong> fixed an intermittent duplicate-merge failure and added a data-quality check.</li>
-<li><strong>Inventory:</strong> removed warehouse transfers from “sold” quantity in 2 inventory cubes.</li>
-<li><strong>Reseller detection:</strong> an explainable rule score over 300k buyers; about 3% flagged as resellers.</li>
+<li><strong>Marketplace channel:</strong> order mapping that keeps 100% of revenue, with a 0 difference on every money metric. I also found that marketplace compensation for lost parcels was not in the P&amp;L at all (it arrives in a separate file that was never loaded), and simulated it.</li>
+<li><strong>Campaign reporting:</strong> a merge step failed only on some days, because duplicates broke it only when they matched the update condition. I removed the duplicates upstream, deduplicated at the merge, and added a warning-only data-quality check.</li>
+<li><strong>Inventory:</strong> removed internal warehouse transfers from “sold” quantity in both branches of the inventory model (real and virtual warehouses), while still tracking the stock leaving the warehouse.</li>
+<li><strong>Reseller detection:</strong> an explainable rule score over 300k buyers, with about 3% flagged as resellers. Many buyers sharing one tax code was not enough: the largest clusters were real companies, so the rule also needs risky categories, heavy voucher use or a trading-company name.</li>
 <li><strong>Product matching:</strong> MinHash-LSH plus Jaccard on Vietnamese product names, cutting 4.1 billion comparisons to about 2.5 million candidate pairs.</li>
 </ul>
 </section>
 </section>
 <section id="how-i-worked" class="level2">
-<h2 class="anchored" data-anchor-id="how-i-worked">How I worked</h2>
+<h2 data-anchor-id="how-i-worked">How I worked</h2>
 <ul>
 <li><strong>Simulate before you deploy.</strong> Every change to a finance pipeline was first replayed in full, read-only, against live data. It had to reconcile to the live table before anyone touched production. I packaged this as reusable pre- and post-deploy checks.</li>
 <li><strong>Every claim has evidence.</strong> I kept a knowledge base of about 100 verified notes, each with the query or file that proves it.</li>
-<li><strong>Write for the decision-maker:</strong> numbers before and after, the cause, one example order, the source.</li>
+<li><strong>Fix where you own the code.</strong> When the source belongs to another team, correct the number in your own pipeline, document the rule, and hand the root fix to the owner.</li>
 </ul>
 </section>
 <section id="lessons-learned" class="level2">
-<h2 class="anchored" data-anchor-id="lessons-learned">Lessons learned</h2>
+<h2 data-anchor-id="lessons-learned">Lessons learned</h2>
 <ol type="1">
 <li>In a thin-margin business, <strong>data quality is a P&amp;L lever</strong>: one cost bug can be larger than a month’s profit.</li>
 <li><strong>Allocation errors hide better than total errors.</strong> The total matches Finance, so nobody looks, but the wrong category gets the credit.</li>
@@ -574,13 +593,6 @@ ul.task-list li input[type="checkbox"] {
       window.document.body.appendChild(container);
     }
     setColorSchemeToggle(hasAlternateSentinel())
-    const icon = "";
-    const anchorJS = new window.AnchorJS();
-    anchorJS.options = {
-      placement: 'right',
-      icon: icon
-    };
-    anchorJS.add('.anchored');
     const isCodeAnnotation = (el) => {
       for (const clz of el.classList) {
         if (clz.startsWith('code-annotation-')) {                     
