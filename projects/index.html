@@ -74,9 +74,9 @@ ul.task-list li input[type="checkbox"] {
     }
 
     const options = {
-      valueNames: ['listing-title','listing-description','listing-date','listing-categories','listing-kind','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] }],
+      valueNames: ['listing-title','listing-description','listing-date','listing-categories','listing-kind','listing-path',{ data: ['index'] },{ data: ['categories'] },{ data: ['listing-date-sort'] },{ data: ['listing-date-modified-sort'] },{ data: ['listing-file-modified-sort'] },{ data: ['listing-reading-time-sort'] },{ data: ['listing-word-count-sort'] }],
       
-      searchColumns: ["listing-title","listing-description","listing-date","listing-kind","listing-categories"],
+      searchColumns: ["listing-project","listing-website","listing-format","listing-engines","listing-language","listing-draft-mode","listing-title","listing-description","listing-date","listing-categories","listing-path","listing-outputHref","listing-date-modified","listing-author","listing-filename","listing-file-modified","listing-reading-time","listing-word-count","listing-kind"],
     };
 
     window['quarto-listings'] = window['quarto-listings'] || {};
@@ -359,7 +359,21 @@ window.Quarto = {
 
 <div class="quarto-listing quarto-listing-container-custom" id="listing-listing">
 <div class="list project-grid">
-<div class="project-card" data-index="0" data-categories="UHl0aG9uJTJDTWFya2V0aW5n" data-listing-date-sort="1736787600000">
+<div class="project-card" data-index="0" data-categories="UG5MJTJDUHJpY2luZyUyQ0JpZ1F1ZXJ5JTJDQWlyZmxvdw==" data-listing-date-sort="1796403600000" data-listing-file-modified-sort="1796448243161" data-listing-date-modified-sort="NaN" data-listing-reading-time-sort="6" data-listing-word-count-sort="1182">
+<div class="pc-meta">
+<span>Dec 2026</span><span> →</span>
+</div>
+<div class="pc-title listing-title">
+<a class="stretched-link" href="../projects/tiki-bi-review/index.html">20 Months of BI at an E-commerce Retailer: Making the P&amp;L True</a>
+</div>
+<div class="pc-desc listing-description">
+What the business needed, what I delivered (business and technical), and what it changed in the P&amp;L, topic by topic.
+</div>
+<div class="pc-tags">
+<span class="pc-tag">PnL</span><span class="pc-tag">Pricing</span><span class="pc-tag">BigQuery</span><span class="pc-tag">Airflow</span>
+</div>
+</div>
+<div class="project-card" data-index="1" data-categories="UHl0aG9uJTJDTWFya2V0aW5n" data-listing-date-sort="1736787600000">
 <div class="pc-meta">
 <span>Jan 2025</span><span>notebook →</span>
 </div>
@@ -373,7 +387,7 @@ RFM-based customer segmentation to focus marketing, retention and revenue effort
 <span class="pc-tag">Python</span><span class="pc-tag">Marketing</span>
 </div>
 </div>
-<div class="project-card" data-index="1" data-categories="UHl0aG9uJTJDU2FsZXM=" data-listing-date-sort="1733158800000">
+<div class="project-card" data-index="2" data-categories="UHl0aG9uJTJDU2FsZXM=" data-listing-date-sort="1733158800000">
 <div class="pc-meta">
 <span>Dec 2024</span><span>notebook →</span>
 </div>
@@ -387,7 +401,7 @@ Compares the performance of three sales methods and the differences between cust
 <span class="pc-tag">Python</span><span class="pc-tag">Sales</span>
 </div>
 </div>
-<div class="project-card" data-index="2" data-categories="QUklMkNXZWIlMjBBcHA=" data-listing-date-sort="1717606800000">
+<div class="project-card" data-index="3" data-categories="QUklMkNXZWIlMjBBcHA=" data-listing-date-sort="1717606800000">
 <div class="pc-meta">
 <span>Jun 2024</span><span>code →</span>
 </div>
@@ -401,7 +415,7 @@ A conversational-AI chatbot web app that automates customer tasks.
 <span class="pc-tag">AI</span><span class="pc-tag">Web App</span>
 </div>
 </div>
-<div class="project-card" data-index="3" data-categories="UHl0aG9u" data-listing-date-sort="1682096400000">
+<div class="project-card" data-index="4" data-categories="UHl0aG9u" data-listing-date-sort="1682096400000">
 <div class="pc-meta">
 <span>Apr 2023</span><span>notebook →</span>
 </div>
@@ -415,7 +429,7 @@ A notebook of Python techniques for handling large datasets with automation.
 <span class="pc-tag">Python</span>
 </div>
 </div>
-<div class="project-card" data-index="4" data-categories="RGVlcCUyMExlYXJuaW5nJTJDS2VyYXM=" data-listing-date-sort="1682010000000">
+<div class="project-card" data-index="5" data-categories="RGVlcCUyMExlYXJuaW5nJTJDS2VyYXM=" data-listing-date-sort="1682010000000">
 <div class="pc-meta">
 <span>Apr 2023</span><span>notebook →</span>
 </div>
@@ -429,7 +443,7 @@ Compares ResNet50 and VGG16 after retraining on the same image dataset.
 <span class="pc-tag">Deep Learning</span><span class="pc-tag">Keras</span>
 </div>
 </div>
-<div class="project-card" data-index="5" data-categories="RGVlcCUyMExlYXJuaW5nJTJDS2VyYXM=" data-listing-date-sort="1681923600000">
+<div class="project-card" data-index="6" data-categories="RGVlcCUyMExlYXJuaW5nJTJDS2VyYXM=" data-listing-date-sort="1681923600000">
 <div class="pc-meta">
 <span>Apr 2023</span><span>notebook →</span>
 </div>
@@ -443,7 +457,7 @@ Image classification with pretrained ResNet50 and VGG16 in TensorFlow/Keras.
 <span class="pc-tag">Deep Learning</span><span class="pc-tag">Keras</span>
 </div>
 </div>
-<div class="project-card" data-index="6" data-categories="RGVlcCUyMExlYXJuaW5nJTJDUHlUb3JjaA==" data-listing-date-sort="1681059600000">
+<div class="project-card" data-index="7" data-categories="RGVlcCUyMExlYXJuaW5nJTJDUHlUb3JjaA==" data-listing-date-sort="1681059600000">
 <div class="pc-meta">
 <span>Apr 2023</span><span>notebook →</span>
 </div>
@@ -457,7 +471,7 @@ Image classification with a pretrained ResNet18 in PyTorch.
 <span class="pc-tag">Deep Learning</span><span class="pc-tag">PyTorch</span>
 </div>
 </div>
-<div class="project-card" data-index="7" data-categories="TWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1676394000000">
+<div class="project-card" data-index="8" data-categories="TWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1676394000000">
 <div class="pc-meta">
 <span>Feb 2023</span><span>slides →</span>
 </div>
@@ -471,7 +485,7 @@ A binary classification model that predicts which users are likely to become pai
 <span class="pc-tag">Machine Learning</span>
 </div>
 </div>
-<div class="project-card" data-index="8" data-categories="TG9va2VyJTIwU3R1ZGlv" data-listing-date-sort="1671555600000">
+<div class="project-card" data-index="9" data-categories="TG9va2VyJTIwU3R1ZGlv" data-listing-date-sort="1671555600000">
 <div class="pc-meta">
 <span>Dec 2022</span><span>dashboard →</span>
 </div>
@@ -485,7 +499,7 @@ Business dashboard built in Looker Studio (Google Data Studio).
 <span class="pc-tag">Looker Studio</span>
 </div>
 </div>
-<div class="project-card" data-index="9" data-categories="TG9va2VyJTIwU3R1ZGlv" data-listing-date-sort="1670432400000">
+<div class="project-card" data-index="10" data-categories="TG9va2VyJTIwU3R1ZGlv" data-listing-date-sort="1670432400000">
 <div class="pc-meta">
 <span>Dec 2022</span><span>dashboard →</span>
 </div>
@@ -499,7 +513,7 @@ Business dashboard built in Looker Studio (Google Data Studio).
 <span class="pc-tag">Looker Studio</span>
 </div>
 </div>
-<div class="project-card" data-index="10" data-categories="UHl0aG9uJTJDTWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1655658000000">
+<div class="project-card" data-index="11" data-categories="UHl0aG9uJTJDTWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1655658000000">
 <div class="pc-meta">
 <span>Jun 2022</span><span>notebook →</span>
 </div>
@@ -513,7 +527,7 @@ Personalised e-commerce recommendations using Singular Value Decomposition.
 <span class="pc-tag">Python</span><span class="pc-tag">Machine Learning</span>
 </div>
 </div>
-<div class="project-card" data-index="11" data-categories="UG93ZXIlMjBCSQ==" data-listing-date-sort="1651165200000">
+<div class="project-card" data-index="12" data-categories="UG93ZXIlMjBCSQ==" data-listing-date-sort="1651165200000">
 <div class="pc-meta">
 <span>Apr 2022</span><span>image →</span>
 </div>
@@ -527,7 +541,7 @@ Power BI dashboard answering the business questions of the Sales Analytics proje
 <span class="pc-tag">Power BI</span>
 </div>
 </div>
-<div class="project-card" data-index="12" data-categories="UHl0aG9uJTJDU3RhdGlzdGljcw==" data-listing-date-sort="1649955600000">
+<div class="project-card" data-index="13" data-categories="UHl0aG9uJTJDU3RhdGlzdGljcw==" data-listing-date-sort="1649955600000">
 <div class="pc-meta">
 <span>Apr 2022</span><span>notebook →</span>
 </div>
@@ -541,7 +555,7 @@ A/B test to decide which product page version performs better.
 <span class="pc-tag">Python</span><span class="pc-tag">Statistics</span>
 </div>
 </div>
-<div class="project-card" data-index="13" data-categories="UHl0aG9uJTJDTWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1647363600000">
+<div class="project-card" data-index="14" data-categories="UHl0aG9uJTJDTWFjaGluZSUyMExlYXJuaW5n" data-listing-date-sort="1647363600000">
 <div class="pc-meta">
 <span>Mar 2022</span><span>notebook →</span>
 </div>
@@ -555,7 +569,7 @@ An ANN churn prediction model built with TensorFlow, scikit-learn and seaborn.
 <span class="pc-tag">Python</span><span class="pc-tag">Machine Learning</span>
 </div>
 </div>
-<div class="project-card" data-index="14" data-categories="VGFibGVhdQ==" data-listing-date-sort="1646672400000">
+<div class="project-card" data-index="15" data-categories="VGFibGVhdQ==" data-listing-date-sort="1646672400000">
 <div class="pc-meta">
 <span>Mar 2022</span><span>image →</span>
 </div>
@@ -569,7 +583,7 @@ Tableau report visualising the findings of the Sales Analytics project.
 <span class="pc-tag">Tableau</span>
 </div>
 </div>
-<div class="project-card" data-index="15" data-categories="UHl0aG9u" data-listing-date-sort="1645808400000">
+<div class="project-card" data-index="16" data-categories="UHl0aG9u" data-listing-date-sort="1645808400000">
 <div class="pc-meta">
 <span>Feb 2022</span><span>notebook →</span>
 </div>
@@ -583,7 +597,7 @@ Transforms raw electronics sales data with pandas and matplotlib to answer busin
 <span class="pc-tag">Python</span>
 </div>
 </div>
-<div class="project-card" data-index="16" data-categories="U1FM" data-listing-date-sort="1644858000000">
+<div class="project-card" data-index="17" data-categories="U1FM" data-listing-date-sort="1644858000000">
 <div class="pc-meta">
 <span>Feb 2022</span><span>sql →</span>
 </div>
@@ -597,7 +611,7 @@ Fixes incorrect, incomplete, duplicated and badly formatted housing-sales record
 <span class="pc-tag">SQL</span>
 </div>
 </div>
-<div class="project-card" data-index="17" data-categories="U1FM" data-listing-date-sort="1643734800000">
+<div class="project-card" data-index="18" data-categories="U1FM" data-listing-date-sort="1643734800000">
 <div class="pc-meta">
 <span>Feb 2022</span><span>sql →</span>
 </div>
@@ -611,7 +625,7 @@ SQL queries exploring a large global COVID-19 dataset for patterns.
 <span class="pc-tag">SQL</span>
 </div>
 </div>
-<div class="project-card" data-index="18" data-categories="VGFibGVhdQ==" data-listing-date-sort="1642179600000">
+<div class="project-card" data-index="19" data-categories="VGFibGVhdQ==" data-listing-date-sort="1642179600000">
 <div class="pc-meta">
 <span>Jan 2022</span><span>dashboard →</span>
 </div>
@@ -625,7 +639,7 @@ Interactive Tableau dashboard tracking the spread of the pandemic.
 <span class="pc-tag">Tableau</span>
 </div>
 </div>
-<div class="project-card" data-index="19" data-categories="UHl0aG9uJTJDU3RhdGlzdGljcw==" data-listing-date-sort="1641142800000">
+<div class="project-card" data-index="20" data-categories="UHl0aG9uJTJDU3RhdGlzdGljcw==" data-listing-date-sort="1641142800000">
 <div class="pc-meta">
 <span>Jan 2022</span><span>notebook →</span>
 </div>
