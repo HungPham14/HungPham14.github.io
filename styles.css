@@ -50,8 +50,6 @@ h1, h2, h3, h4, h5, h6, .h1, .h2, .h3, .title, .listing-title,
   font-size: 1rem !important; letter-spacing: 0;
 }
 h1, h2, h3, h4, h5, h6, .title { font-weight: 700; line-height: 1.7; margin: 2.5rem 0 1rem; color: var(--hp-fg); border: 0 !important; padding: 0; }
-main h2::before { content: "## "; color: var(--hp-muted); }
-main h3::before { content: "### "; color: var(--hp-muted); }
 a { color: var(--hp-cyan); }
 
 /* --- Header: nền kế thừa từ body (cùng 1 giá trị, cùng 1 thời điểm) --- */
