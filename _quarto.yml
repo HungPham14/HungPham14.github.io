@@ -5,6 +5,7 @@ website:
   title: "Hung Pham's Directory"
   site-url: https://hungpham14.github.io
   description: "Hung Pham — Data Analyst / BI. Projects and stories from real work."
+  favicon: favicon.png   # icon tab trình duyệt (khung terminal >_, nền ngoài trong suốt)
   search: false
   draft-mode: gone   # trang draft: true không được render/đăng
   navbar:
